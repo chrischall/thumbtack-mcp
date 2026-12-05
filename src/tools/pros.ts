@@ -66,7 +66,7 @@ export function registerProTools(server: McpServer, client: ThumbtackClient): vo
       description:
         'Search Thumbtack for local service pros by trade and US ZIP code. Returns up to 10 ranked pros with rating, review count, lifetime hires, mean response time and profile URL. Anonymous — no account needed.',
       annotations: toolAnnotations({ title: 'Search pros', openWorld: true }),
-      _meta: homeMeta('lookup', FIND_A_PRO_ALIASES),
+      _meta: homeMeta('lookup', { aliases: FIND_A_PRO_ALIASES }),
       inputSchema: z.object({
         service: z.string().min(1).describe('Trade or service, e.g. "house cleaning", "plumbing", "electrician". Loose names are canonicalised by Thumbtack.'),
         zip: UsZip.describe('5-digit US ZIP code to search near.'),
@@ -145,7 +145,7 @@ export function registerProTools(server: McpServer, client: ThumbtackClient): vo
       description:
         "Read a Thumbtack pro's profile: name, description, location, aggregate rating, plus credentials (background check, licences) and the section inventory. Takes a profile URL from thumbtack_search_pros.",
       annotations: toolAnnotations({ title: 'Get pro profile', openWorld: true }),
-      _meta: homeMeta('lookup', VET_A_PRO_ALIASES),
+      _meta: homeMeta('lookup', { aliases: VET_A_PRO_ALIASES }),
       inputSchema: z.object({
         url: z.string().min(1).describe('Full https://www.thumbtack.com/... pro profile URL.'),
         view: viewArg(),
@@ -184,7 +184,7 @@ export function registerProTools(server: McpServer, client: ThumbtackClient): vo
       description:
         "Read the reviews embedded on a Thumbtack pro's profile page (star rating, author, date, text). Takes a profile URL from thumbtack_search_pros.",
       annotations: toolAnnotations({ title: 'Get pro reviews', openWorld: true }),
-      _meta: homeMeta('lookup', ['reviews', 'what people say', 'ratings']),
+      _meta: homeMeta('lookup', { aliases: ['reviews', 'what people say', 'ratings'] }),
       inputSchema: z.object({
         url: z.string().min(1).describe('Full https://www.thumbtack.com/... pro profile URL.'),
         limit: z.number().int().min(1).max(100).optional().describe('Cap the number of reviews returned.'),

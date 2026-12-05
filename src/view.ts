@@ -1,4 +1,4 @@
-import { minifiedResult, resolveView, stripMediaUrls, viewParam, type View } from '@chrischall/mcp-utils';
+import { createViewKit, resolveView } from '@chrischall/mcp-utils';
 
 /**
  * The rungs this server honours (`@chrischall/mcp-utils`' `view` vocabulary;
@@ -21,23 +21,19 @@ import { minifiedResult, resolveView, stripMediaUrls, viewParam, type View } fro
  */
 export const TT_VIEWS = ['compact', 'full'] as const;
 
-const NOTE =
-  'compact returns the slim projection where one exists and strips image URLs elsewhere; ' +
-  '"full" returns Thumbtack\'s whole records.';
-
-/** The `view` parameter every read tool in this server takes. */
-export const viewArg = (): ReturnType<typeof viewParam> => viewParam(TT_VIEWS, { note: NOTE });
+/**
+ * `viewArg()` — the `view` parameter every read tool takes; `viewResponse(view,
+ * data)` — answer a payload that has NO hand-written projection: compact
+ * strips media, full passes through.
+ */
+export const { viewArg, viewResponse } = createViewKit(TT_VIEWS, {
+  note:
+    'compact returns the slim projection where one exists and strips image URLs elsewhere; ' +
+    '"full" returns Thumbtack\'s whole records.',
+  label: 'thumbtack-mcp',
+});
 
 /** Is this call asking for the slim rung? Replaces the old `compact` boolean. */
 export function isCompact(view: string | undefined): boolean {
-  const rung: View = resolveView(view, TT_VIEWS);
-  return rung === 'compact';
-}
-
-/**
- * Answer a payload that has NO hand-written projection: compact strips media,
- * full passes through.
- */
-export function viewResponse(view: string | undefined, data: unknown): ReturnType<typeof minifiedResult> {
-  return minifiedResult(isCompact(view) ? stripMediaUrls(data) : data);
+  return resolveView(view, TT_VIEWS) === 'compact';
 }

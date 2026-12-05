@@ -8,19 +8,10 @@
  * canonical. There is no listable set of the person's subjects, so no tool
  * declares `subject`.
  */
-export type MintIntent =
-  | 'whats-new' | 'whats-due' | 'whats-on' | 'lookup' | 'turn-on-off' | 'send' | 'change' | 'other';
-
-export interface MintHint {
-  domain: 'home';
-  intent: MintIntent;
-  aliases?: string[];
-}
+import { mintMeta } from '@chrischall/mcp-utils/mint';
 
 /** `_meta` for a Thumbtack tool: every tool here is in the `home` group. */
-export function homeMeta(intent: MintIntent, aliases?: string[]): { mint: MintHint } {
-  return { mint: { domain: 'home', intent, ...(aliases !== undefined ? { aliases } : {}) } };
-}
+export const homeMeta = mintMeta('home');
 
 /** What a person says when they need a pro. Lowercase, ≤ 8, each ≤ 40 chars. */
 export const FIND_A_PRO_ALIASES = [
