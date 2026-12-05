@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.1](https://github.com/chrischall/thumbtack-mcp/compare/thumbtack-mcp-v1.2.0...thumbtack-mcp-v1.2.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* adopt mcp-utils 3.13 shared kit (brief view, mint hints, bridge port) ([#114](https://github.com/chrischall/thumbtack-mcp/issues/114)) ([4f09bb6](https://github.com/chrischall/thumbtack-mcp/commit/4f09bb63e2d4531447afdeec5be3e04302a7c9fb))
+* **deps:** Bump @chrischall/mcp-utils ([#106](https://github.com/chrischall/thumbtack-mcp/issues/106)) ([4c4fc18](https://github.com/chrischall/thumbtack-mcp/commit/4c4fc180e4a71156016fad6b87549db295259c0f))
+* **deps:** Bump cross-spawn ([#113](https://github.com/chrischall/thumbtack-mcp/issues/113)) ([dfb5e55](https://github.com/chrischall/thumbtack-mcp/commit/dfb5e553d840655f09e429e57ca3699c0527c3c8))
+* **deps:** Bump the production-dependencies group with 2 updates ([#108](https://github.com/chrischall/thumbtack-mcp/issues/108)) ([78a89f2](https://github.com/chrischall/thumbtack-mcp/commit/78a89f290429a585eeb5cd0af32b91db393832c8))
+
 ## [1.2.0](https://github.com/chrischall/thumbtack-mcp/compare/thumbtack-mcp-v1.1.8...thumbtack-mcp-v1.2.0) (2026-11-04)
 
 
