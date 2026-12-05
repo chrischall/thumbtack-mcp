@@ -59,6 +59,9 @@ describe('summaryOf', () => {
   it('returns null when no business node is present', () => {
     expect(summaryOf(undefined)).toBeNull();
     expect(summaryOf(null)).toBeNull();
+    // An array is not a business node (shared `asRecord` semantics), so it is
+    // not projected into a record of nulls.
+    expect(summaryOf([])).toBeNull();
   });
 });
 
