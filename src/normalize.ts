@@ -6,18 +6,16 @@
  * caller returns the raw response rather than a confidently-wrong projection.
  */
 
+import { asRecord } from '@chrischall/mcp-utils';
+
 const BASE = 'https://www.thumbtack.com';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Any = any;
 
-function asRecord(v: unknown): Any | null {
-  return typeof v === 'object' && v !== null ? (v as Any) : null;
-}
-
 /** The `proListResults` array of a search page, or null if the envelope drifted. */
 export function proListOf(nextData: unknown): Any[] | null {
-  const results = asRecord(nextData)?.props?.pageProps?.frontDoorPage?.proListSection?.proListResults;
+  const results = (asRecord(nextData) as Any)?.props?.pageProps?.frontDoorPage?.proListSection?.proListResults;
   return Array.isArray(results) ? results : null;
 }
 
@@ -36,7 +34,7 @@ export interface CompactPro {
 
 /** Project one `proListResults` entry to a slim, agent-friendly record. */
 export function compactPro(result: unknown): CompactPro {
-  const r = asRecord(result) ?? {};
+  const r: Any = asRecord(result) ?? {};
   const summary = r.businessSummaryPrefab?.businessSummary;
   const review = summary?.reviewSummaryPrefab?.reviewSummary;
   const hours = r.rankingAverageResponseTimeInHours;
@@ -72,7 +70,7 @@ export interface ProSummary {
 
 /** Profile summary from the `ld+json` business node (see `parse.localBusiness`). */
 export function summaryOf(business: unknown): ProSummary | null {
-  const b = asRecord(business);
+  const b: Any = asRecord(business);
   if (!b) return null;
   return {
     name: b.name ?? null,
