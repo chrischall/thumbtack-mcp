@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/chrischall/thumbtack-mcp/compare/thumbtack-mcp-v1.2.1...thumbtack-mcp-v1.2.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.1 ([#120](https://github.com/chrischall/thumbtack-mcp/issues/120)) ([7760683](https://github.com/chrischall/thumbtack-mcp/commit/77606838a7b540e70ef5ec8fc13c1b7f125f13b1))
+
 ## [1.2.1](https://github.com/chrischall/thumbtack-mcp/compare/thumbtack-mcp-v1.2.0...thumbtack-mcp-v1.2.1) (2026-12-21)
 
 
